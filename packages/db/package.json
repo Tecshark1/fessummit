@@ -1,0 +1,32 @@
+{
+  "name": "@excellense/db",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./prisma": "./prisma/generated/client.ts",
+    "./prisma/enums": "./prisma/generated/enums.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:reset": "prisma migrate reset",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@excellense/env": "workspace:*",
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "pg": "^8.23.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@excellense/config": "workspace:*",
+    "@types/pg": "^8.23.1",
+    "dotenv": "catalog:",
+    "prisma": "^7.10.0",
+    "typescript": "catalog:"
+  }
+}

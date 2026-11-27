@@ -1,0 +1,87 @@
+'use client';
+
+import * as React from 'react';
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from '@/components/ui/sidebar';
+import type { SidebarTeam } from '@/features/sidebar/data/sidebar-data';
+import { ChevronsUpDownIcon, PlusIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+export function TeamSwitcher({ teams }: { teams: SidebarTeam[] }) {
+  const { t } = useTranslation(['sidebar', 'common']);
+  const { isMobile } = useSidebar();
+  const [activeTeamIndex, setActiveTeamIndex] = React.useState(0);
+  const activeTeam = teams[activeTeamIndex] ?? teams[0];
+
+  if (!activeTeam) {
+    return null;
+  }
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size='lg'
+              className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+            >
+              <div className='flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground'>
+                {activeTeam.logo}
+              </div>
+              <div className='grid flex-1 text-left text-sm leading-tight'>
+                <span className='truncate font-medium'>{activeTeam.name}</span>
+                <span className='truncate text-xs'>{t(activeTeam.plan)}</span>
+              </div>
+              <ChevronsUpDownIcon className='ml-auto' />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className='w-fit'
+            align='start'
+            side={isMobile ? 'bottom' : 'right'}
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className='text-xs text-muted-foreground'>
+              {t('team.teams')}
+            </DropdownMenuLabel>
+            {teams.map((team, index) => (
+              <DropdownMenuItem
+                key={team.name}
+                onClick={() => setActiveTeamIndex(index)}
+                className='gap-2 p-2'
+              >
+                <div className='flex size-6 items-center justify-center rounded-md border'>
+                  {team.logo}
+                </div>
+                {team.name}
+                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className='gap-2 p-2'>
+              <div className='flex size-6 items-center justify-center rounded-md border bg-transparent'>
+                <PlusIcon className='size-4' />
+              </div>
+              <div className='font-medium text-muted-foreground'>{t('team.addTeam')}</div>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@excellense/env",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./db": "./src/db.ts",
+    "./cache": "./src/cache.ts",
+    "./server": "./src/server.ts",
+    "./ocr": "./src/ocr.ts"
+  },
+  "dependencies": {
+    "@t3-oss/env-core": "^0.13.1",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@excellense/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@excellense/redis",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@excellense/env": "workspace:*",
+    "ioredis": "catalog:",
+    "dotenv": "catalog:"
+  },
+  "devDependencies": {
+    "@excellense/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

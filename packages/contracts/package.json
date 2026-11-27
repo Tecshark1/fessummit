@@ -1,0 +1,24 @@
+{
+  "name": "@excellense/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@excellense/db": "workspace:*",
+    "dayjs": "^1.11.23",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@excellense/config": "workspace:*"
+  }
+}

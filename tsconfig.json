@@ -1,0 +1,3 @@
+{
+  "extends": "@excellense/config/tsconfig.base.json"
+}
