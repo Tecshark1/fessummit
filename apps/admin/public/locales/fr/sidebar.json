@@ -9,6 +9,7 @@
     "dashboard": "Tableau de bord",
     "contacts": "Contacts",
     "exhibitorEnquiries": "Demandes d'exposants",
+    "registrationEnquiries": "Demandes d'inscription",
     "sponsorEnquiries": "Demandes de sponsors"
   },
   "user": {

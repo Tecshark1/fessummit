@@ -10,6 +10,7 @@ import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router';
 import { Toaster } from 'sonner';
 import Contacts from './features/contacts';
 import ExhibitorEnquiries from './features/exhibitor-enquiries';
+import RegistrationEnquiries from './features/registration-enquiries';
 import Sidebar from './features/sidebar';
 import SponsorEnquiries from './features/sponsor-enquiries';
 
@@ -32,6 +33,7 @@ const App = () => {
                   <Route element={<Sidebar />}>
                     <Route path='/home' element={<Contacts />} />
                     <Route path='/exhibitor-enquiries' element={<ExhibitorEnquiries />} />
+                    <Route path='/registration-enquiries' element={<RegistrationEnquiries />} />
                     <Route path='/sponsor-enquiries' element={<SponsorEnquiries />} />
                   </Route>
                 </Route>

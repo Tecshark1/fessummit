@@ -15,7 +15,7 @@ local.db-*
 # Environment variables
 .env
 .env*.local
-
+!config/.env.local
 # IDEs and editors
 .vscode/*
 !.vscode/settings.json

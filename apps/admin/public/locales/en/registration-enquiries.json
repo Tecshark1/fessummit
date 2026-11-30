@@ -1,0 +1,30 @@
+{
+  "title": "Registration Enquiries",
+  "subtitle": "View and search registration enquiries submitted through the platform.",
+  "searchPlaceholder": "Search name, email, phone, institution, job title, country...",
+  "empty": "No registration enquiries found.",
+  "total_one": "{{count}} enquiry total",
+  "total_other": "{{count}} enquiries total",
+  "errors": {
+    "loadFailed": "Failed to load registration enquiries"
+  },
+  "columns": {
+    "fullName": "Full Name",
+    "institution": "Institution",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "passType": "Pass Type",
+    "preferredWorkshop": "Workshop"
+  },
+  "actions": {
+    "viewEnquiry": "View enquiry from {{fullName}}"
+  },
+  "dialog": {
+    "jobTitle": "Job Title",
+    "institution": "Institution",
+    "country": "Country",
+    "agreedToContact": "Agreed to contact",
+    "preferredWorkshop": "Preferred Workshop"
+  }
+}

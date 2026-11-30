@@ -78,6 +78,48 @@ export type ExhibitorEnquiryRes = {
 export type PreferredPackage = 'STARTUP' | 'STANDARD' | 'PREMIUM';
 
 /**
+ * List of registration enquiries
+ */
+export type ListRegistrationEnquiriesRes = Array<RegistrationEnquiryRes>;
+
+export type RegistrationEnquiryRes = {
+  id: string;
+  fullName: string;
+  jobTitle: string | null;
+  institution: string | null;
+  country: string | null;
+  email: string;
+  phone: string;
+  passType: PassType;
+  preferredWorkshop: PreferredWorkshop;
+  agreedToContact: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/**
+ * PassType enum
+ */
+export type PassType =
+  | 'EARLY_BIRD'
+  | 'STANDARD_PASS'
+  | 'SCHOOL_DELEGATION'
+  | 'PUBLIC_SCHOOL_EDUCATOR'
+  | 'ONE_DAY_PASS'
+  | 'INTERNATIONAL_DELEGATE'
+  | 'LATE_REGISTRATION';
+
+/**
+ * PreferredWorkshop enum
+ */
+export type PreferredWorkshop =
+  | 'AI_DIGITAL_READINESS'
+  | 'AI_POLICY_ETHICS_GOVERNANCE'
+  | 'SCHOOL_IMPROVEMENT_ROADMAP'
+  | 'AI_ACTION_PLAN'
+  | null;
+
+/**
  * List of sponsor enquiries
  */
 export type ListSponsorEnquiriesRes = Array<SponsorEnquiryRes>;
@@ -305,6 +347,98 @@ export type CreateExhibitorEnquiryResponses = {
 
 export type CreateExhibitorEnquiryResponse =
   CreateExhibitorEnquiryResponses[keyof CreateExhibitorEnquiryResponses];
+
+export type ListRegistrationEnquiriesData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/registration-enquiries';
+};
+
+export type ListRegistrationEnquiriesResponses = {
+  /**
+   * Registration enquiries fetched successfully
+   */
+  200: ListRegistrationEnquiriesRes;
+};
+
+export type ListRegistrationEnquiriesResponse =
+  ListRegistrationEnquiriesResponses[keyof ListRegistrationEnquiriesResponses];
+
+export type CreateRegistrationEnquiryData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/registration-enquiries';
+};
+
+export type CreateRegistrationEnquiryResponses = {
+  /**
+   * Registration enquiry submitted successfully
+   */
+  201: RegistrationEnquiryRes;
+};
+
+export type CreateRegistrationEnquiryResponse =
+  CreateRegistrationEnquiryResponses[keyof CreateRegistrationEnquiryResponses];
+
+export type GetHealthData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/health';
+};
+
+export type GetHealthResponses = {
+  /**
+   * Service is healthy
+   */
+  200: null;
+};
+
+export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
+
+export type GetHealthzData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/healthz';
+};
+
+export type GetHealthzResponses = {
+  /**
+   * Detailed health status fetched successfully
+   */
+  200: {
+    timestamp: string;
+    uptime: number;
+    memoryUsage: {
+      rss: number;
+      heapTotal: number;
+      heapUsed: number;
+      external: number;
+      arrayBuffers: number;
+    };
+  };
+};
+
+export type GetHealthzResponse = GetHealthzResponses[keyof GetHealthzResponses];
+
+export type HardResetData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/api/hard-reset';
+};
+
+export type HardResetResponses = {
+  /**
+   * DB and Cache reset successfully
+   */
+  200: null;
+};
+
+export type HardResetResponse = HardResetResponses[keyof HardResetResponses];
 
 export type ListSponsorEnquiriesData = {
   body?: never;

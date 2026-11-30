@@ -14,7 +14,14 @@ void i18n
     fallbackLng: 'en',
     supportedLngs: [...SUPPORTED_LANGUAGES],
     defaultNS: 'common',
-    ns: ['common', 'contacts', 'exhibitor-enquiries', 'sidebar', 'sponsor-enquiries'],
+    ns: [
+      'common',
+      'contacts',
+      'exhibitor-enquiries',
+      'registration-enquiries',
+      'sidebar',
+      'sponsor-enquiries',
+    ],
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     },

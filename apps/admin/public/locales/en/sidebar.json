@@ -9,6 +9,7 @@
     "dashboard": "Dashboard",
     "contacts": "Contacts",
     "exhibitorEnquiries": "Exhibitor Enquiries",
+    "registrationEnquiries": "Registration Enquiries",
     "sponsorEnquiries": "Sponsor Enquiries"
   },
   "user": {

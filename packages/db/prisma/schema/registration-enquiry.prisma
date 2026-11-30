@@ -1,0 +1,34 @@
+enum PassType {
+  EARLY_BIRD
+  STANDARD_PASS
+  SCHOOL_DELEGATION
+  PUBLIC_SCHOOL_EDUCATOR
+  ONE_DAY_PASS
+  INTERNATIONAL_DELEGATE
+  LATE_REGISTRATION
+}
+
+enum PreferredWorkshop {
+  AI_DIGITAL_READINESS
+  AI_POLICY_ETHICS_GOVERNANCE
+  SCHOOL_IMPROVEMENT_ROADMAP
+  AI_ACTION_PLAN
+}
+
+model RegistrationEnquiry {
+  id                String             @id @default(uuid()) @db.Uuid
+  fullName          String             @db.VarChar(255)
+  jobTitle          String?            @db.VarChar(255)
+  institution       String?            @db.VarChar(255)
+  country           String?            @db.VarChar(100)
+  email             String             @db.VarChar(255)
+  phone             String             @db.VarChar(30)
+  passType          PassType
+  preferredWorkshop PreferredWorkshop?
+  agreedToContact   Boolean            @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("registration_enquiries")
+}

@@ -1,5 +1,11 @@
 import type { ParseKeys } from 'i18next';
-import { Building2Icon, GalleryVerticalEndIcon, HandshakeIcon, MailIcon } from 'lucide-react';
+import {
+  Building2Icon,
+  ClipboardListIcon,
+  GalleryVerticalEndIcon,
+  HandshakeIcon,
+  MailIcon,
+} from 'lucide-react';
 import { createElement, type ReactNode } from 'react';
 
 export type SidebarTranslationKey = ParseKeys<'sidebar'>;
@@ -44,6 +50,11 @@ export const sidebarData: {
       title: 'nav.exhibitorEnquiries',
       url: '/exhibitor-enquiries',
       icon: createElement(Building2Icon),
+    },
+    {
+      title: 'nav.registrationEnquiries',
+      url: '/registration-enquiries',
+      icon: createElement(ClipboardListIcon),
     },
     {
       title: 'nav.sponsorEnquiries',

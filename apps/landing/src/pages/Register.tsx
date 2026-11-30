@@ -1,4 +1,8 @@
+import { createRegistrationEnquiry } from '@/api/registration-enquiry';
+import { createRegistrationEnquiryReqSchema } from '@excellense/contracts/schemas/registration-enquiry/create-registration-enquiry.req';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import {
   Award,
   CalendarDays,
@@ -16,19 +20,92 @@ import {
 import PageHero, { Reveal } from '../components/Animated';
 import type { Translation } from '../translations';
 
+const REGISTRATION_FIELD_KEYS = [
+  'fullName',
+  'jobTitle',
+  'institution',
+  'country',
+  'email',
+  'phone',
+] as const;
+
+const PASS_TYPE_OPTIONS = [
+  'EARLY_BIRD',
+  'STANDARD_PASS',
+  'SCHOOL_DELEGATION',
+  'PUBLIC_SCHOOL_EDUCATOR',
+  'ONE_DAY_PASS',
+  'INTERNATIONAL_DELEGATE',
+  'LATE_REGISTRATION',
+] as const;
+
+const WORKSHOP_OPTIONS = [
+  'AI_DIGITAL_READINESS',
+  'AI_POLICY_ETHICS_GOVERNANCE',
+  'SCHOOL_IMPROVEMENT_ROADMAP',
+  'AI_ACTION_PLAN',
+] as const;
+
 export default function Register({ t }: { t: Translation }) {
   const c = t.registrationPage;
   const [sent, setSent] = useState(false);
-  const [pass, setPass] = useState(c.passes?.[1]?.name || c.passes?.[0]?.name || 'Standard Pass');
-  const [workshop, setWorkshop] = useState('');
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [highlightForm, setHighlightForm] = useState(false);
 
-  const scrollToForm = (selectedPass?: string) => {
-    if (selectedPass) setPass(selectedPass);
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(createRegistrationEnquiryReqSchema),
+    defaultValues: {
+      passType: 'STANDARD_PASS' as (typeof PASS_TYPE_OPTIONS)[number],
+      preferredWorkshop: null,
+      agreedToContact: false,
+    },
+  });
+
+  const scrollToForm = (selectedPass?: (typeof PASS_TYPE_OPTIONS)[number]) => {
+    if (selectedPass) setValue('passType', selectedPass);
     setHighlightForm(true);
     setTimeout(() => {
       document.getElementById('registration-form')?.scrollIntoView({ behavior: 'smooth' });
     }, 50);
+  };
+
+  const onSubmit = async (data: { agreedToContact?: boolean }) => {
+    if (!data.agreedToContact) {
+      setError('agreedToContact', { message: 'Please agree to be contacted.' });
+      return;
+    }
+
+    setSubmitError(null);
+    try {
+      const { error, response } = await createRegistrationEnquiry({
+        body: data as never,
+      });
+
+      if (!response?.ok) {
+        const message =
+          error && typeof error === 'object' && 'message' in error
+            ? String((error as { message: unknown }).message)
+            : 'Failed to submit registration enquiry. Please try again.';
+        setSubmitError(message);
+        return;
+      }
+
+      setSent(true);
+      reset();
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to submit registration enquiry. Please try again.',
+      );
+    }
   };
 
   // 5 éléments "Your pass includes"
@@ -142,7 +219,7 @@ export default function Register({ t }: { t: Translation }) {
               return (
                 <Reveal key={p.name} delay={i * 0.04}>
                   <article
-                    onClick={() => scrollToForm(p.name)}
+                    onClick={() => scrollToForm(PASS_TYPE_OPTIONS[i] ?? 'STANDARD_PASS')}
                     className={`flex h-full cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md md:p-6 ${
                       isRecommended
                         ? 'border-[#E5B84B] ring-1 ring-[#E5B84B]/50 shadow-sm'
@@ -317,62 +394,93 @@ export default function Register({ t }: { t: Translation }) {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSent(true);
-                }}
+                noValidate
+                onSubmit={handleSubmit(onSubmit)}
                 className='grid gap-4 sm:grid-cols-2'
               >
-                {c.fields?.map((f: string, i: number) => (
-                  <label key={f} className='text-xs font-bold text-[#0B253A]'>
-                    {f}
+                {REGISTRATION_FIELD_KEYS.map((fieldKey, i) => (
+                  <label key={fieldKey} className='text-xs font-bold text-[#0B253A]'>
+                    {c.fields?.[i] ?? fieldKey}
                     <input
-                      required={i === 0 || i === 4}
-                      type={i === 4 ? 'email' : 'text'}
+                      {...register(fieldKey)}
+                      type={fieldKey === 'email' ? 'email' : 'text'}
                       className='mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F4F7F9] px-4 py-3 text-sm font-normal text-slate-800 outline-none transition focus:border-[#1E7E8B] focus:bg-white'
                     />
+                    {errors[fieldKey] && (
+                      <p className='mt-1 text-xs font-medium text-red-600'>
+                        {errors[fieldKey]?.message}
+                      </p>
+                    )}
                   </label>
                 ))}
 
                 <label className='text-xs font-bold text-[#0B253A]'>
                   {c.ticketLabel}
                   <select
-                    value={pass}
-                    onChange={(e) => setPass(e.target.value)}
+                    {...register('passType')}
                     className='mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F4F7F9] px-4 py-3 text-sm font-normal text-slate-800 outline-none focus:border-[#1E7E8B] focus:bg-white'
                   >
-                    {c.passes?.map((p: any) => (
-                      <option key={p.name} value={p.name}>
+                    {c.passes?.map((p: any, i: number) => (
+                      <option key={p.name} value={PASS_TYPE_OPTIONS[i] ?? 'STANDARD_PASS'}>
                         {p.name} ({p.fee})
                       </option>
                     ))}
                   </select>
+                  {errors.passType && (
+                    <p className='mt-1 text-xs font-medium text-red-600'>
+                      {errors.passType.message}
+                    </p>
+                  )}
                 </label>
 
                 <label className='text-xs font-bold text-[#0B253A]'>
                   {c.workshopLabel}
                   <select
-                    value={workshop}
-                    onChange={(e) => setWorkshop(e.target.value)}
+                    {...register('preferredWorkshop', {
+                      setValueAs: (v) => (v === '' ? null : v),
+                    })}
                     className='mt-1.5 w-full rounded-xl border border-slate-200 bg-[#F4F7F9] px-4 py-3 text-sm font-normal text-slate-800 outline-none focus:border-[#1E7E8B] focus:bg-white'
                   >
                     <option value=''>{c.select}</option>
-                    {c.workshopItems?.map((x: string) => (
-                      <option key={x} value={x}>
+                    {c.workshopItems?.map((x: string, i: number) => (
+                      <option key={x} value={WORKSHOP_OPTIONS[i] ?? ''}>
                         {x}
                       </option>
                     ))}
                   </select>
+                  {errors.preferredWorkshop && (
+                    <p className='mt-1 text-xs font-medium text-red-600'>
+                      {errors.preferredWorkshop.message}
+                    </p>
+                  )}
                 </label>
 
-                <label className='flex items-start gap-3 text-xs font-normal text-slate-600 sm:col-span-2'>
-                  <input required type='checkbox' className='mt-0.5 accent-[#1E7E8B]' />
-                  <span>{c.consent}</span>
-                </label>
+                <div className='sm:col-span-2'>
+                  <label className='flex items-start gap-3 text-xs font-normal text-slate-600'>
+                    <input
+                      {...register('agreedToContact')}
+                      type='checkbox'
+                      className='mt-0.5 accent-[#1E7E8B]'
+                    />
+                    <span>{c.consent}</span>
+                  </label>
+                  {errors.agreedToContact && (
+                    <p className='mt-1 text-xs font-medium text-red-600'>
+                      {errors.agreedToContact.message}
+                    </p>
+                  )}
+                </div>
+
+                {submitError && (
+                  <p className='rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:col-span-2'>
+                    {submitError}
+                  </p>
+                )}
 
                 <button
                   type='submit'
-                  className='inline-flex w-fit items-center gap-2.5 rounded-xl bg-[#0B253A] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#143a58] sm:col-span-2'
+                  disabled={isSubmitting}
+                  className='inline-flex w-fit items-center gap-2.5 rounded-xl bg-[#0B253A] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#143a58] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2'
                 >
                   {c.submit}
                   <ArrowRight size={16} />

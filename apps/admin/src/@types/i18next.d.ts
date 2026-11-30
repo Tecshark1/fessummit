@@ -2,6 +2,7 @@ import 'react-i18next';
 import type common from '../../public/locales/en/common.json';
 import type contacts from '../../public/locales/en/contacts.json';
 import type exhibitorEnquiries from '../../public/locales/en/exhibitor-enquiries.json';
+import type registrationEnquiries from '../../public/locales/en/registration-enquiries.json';
 import type sidebar from '../../public/locales/en/sidebar.json';
 import type sponsorEnquiries from '../../public/locales/en/sponsor-enquiries.json';
 
@@ -12,6 +13,7 @@ declare module 'i18next' {
       common: typeof common;
       contacts: typeof contacts;
       'exhibitor-enquiries': typeof exhibitorEnquiries;
+      'registration-enquiries': typeof registrationEnquiries;
       sidebar: typeof sidebar;
       'sponsor-enquiries': typeof sponsorEnquiries;
     };

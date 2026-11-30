@@ -7,15 +7,25 @@ import type {
   CreateContactResponses,
   CreateExhibitorEnquiryData,
   CreateExhibitorEnquiryResponses,
+  CreateRegistrationEnquiryData,
+  CreateRegistrationEnquiryResponses,
   CreateSponsorEnquiryData,
   CreateSponsorEnquiryResponses,
+  GetHealthData,
+  GetHealthResponses,
+  GetHealthzData,
+  GetHealthzResponses,
   GetMeData,
   GetMeErrors,
   GetMeResponses,
+  HardResetData,
+  HardResetResponses,
   ListContactsData,
   ListContactsResponses,
   ListExhibitorEnquiriesData,
   ListExhibitorEnquiriesResponses,
+  ListRegistrationEnquiriesData,
+  ListRegistrationEnquiriesResponses,
   ListSponsorEnquiriesData,
   ListSponsorEnquiriesResponses,
   LoginData,
@@ -176,6 +186,71 @@ export const createExhibitorEnquiry = <ThrowOnError extends boolean = false>(
 ): RequestResult<CreateExhibitorEnquiryResponses, unknown, ThrowOnError> =>
   (options?.client ?? client).post<CreateExhibitorEnquiryResponses, unknown, ThrowOnError>({
     url: '/api/exhibitor-enquiries',
+    ...options,
+  });
+
+/**
+ * List all registration enquiries
+ *
+ * Get all registration enquiries with pagination and optional search.
+ */
+export const listRegistrationEnquiries = <ThrowOnError extends boolean = false>(
+  options?: Options<ListRegistrationEnquiriesData, ThrowOnError>,
+): RequestResult<ListRegistrationEnquiriesResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<ListRegistrationEnquiriesResponses, unknown, ThrowOnError>({
+    url: '/api/registration-enquiries',
+    ...options,
+  });
+
+/**
+ * Submit a registration enquiry
+ *
+ * Create a new registration enquiry.
+ */
+export const createRegistrationEnquiry = <ThrowOnError extends boolean = false>(
+  options?: Options<CreateRegistrationEnquiryData, ThrowOnError>,
+): RequestResult<CreateRegistrationEnquiryResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).post<CreateRegistrationEnquiryResponses, unknown, ThrowOnError>({
+    url: '/api/registration-enquiries',
+    ...options,
+  });
+
+/**
+ * Health check
+ *
+ * Public liveness check endpoint.
+ */
+export const getHealth = <ThrowOnError extends boolean = false>(
+  options?: Options<GetHealthData, ThrowOnError>,
+): RequestResult<GetHealthResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetHealthResponses, unknown, ThrowOnError>({
+    url: '/api/health',
+    ...options,
+  });
+
+/**
+ * Detailed health check
+ *
+ * Authenticated health check returning uptime and memory usage.
+ */
+export const getHealthz = <ThrowOnError extends boolean = false>(
+  options?: Options<GetHealthzData, ThrowOnError>,
+): RequestResult<GetHealthzResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<GetHealthzResponses, unknown, ThrowOnError>({
+    url: '/api/healthz',
+    ...options,
+  });
+
+/**
+ * Hard reset database and cache
+ *
+ * Development-only endpoint that flushes Redis and force-resets the database.
+ */
+export const hardReset = <ThrowOnError extends boolean = false>(
+  options?: Options<HardResetData, ThrowOnError>,
+): RequestResult<HardResetResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<HardResetResponses, unknown, ThrowOnError>({
+    url: '/api/hard-reset',
     ...options,
   });
 

@@ -1,0 +1,30 @@
+{
+  "title": "Demandes d'inscription",
+  "subtitle": "Consultez et recherchez les demandes d'inscription soumises sur la plateforme.",
+  "searchPlaceholder": "Rechercher par nom, e-mail, téléphone, établissement, poste, pays...",
+  "empty": "Aucune demande d'inscription trouvée.",
+  "total_one": "{{count}} demande au total",
+  "total_other": "{{count}} demandes au total",
+  "errors": {
+    "loadFailed": "Échec du chargement des demandes d'inscription"
+  },
+  "columns": {
+    "fullName": "Nom complet",
+    "institution": "Établissement",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "country": "Pays",
+    "passType": "Type de pass",
+    "preferredWorkshop": "Atelier"
+  },
+  "actions": {
+    "viewEnquiry": "Voir la demande de {{fullName}}"
+  },
+  "dialog": {
+    "jobTitle": "Poste",
+    "institution": "Établissement",
+    "country": "Pays",
+    "agreedToContact": "Accepte d'être contacté",
+    "preferredWorkshop": "Atelier préféré"
+  }
+}

@@ -204,6 +204,94 @@ components:
         - STANDARD
         - PREMIUM
       description: PreferredPackage enum
+    ListRegistrationEnquiriesRes:
+      type: array
+      items:
+        $ref: "#/components/schemas/RegistrationEnquiryRes"
+      description: List of registration enquiries
+    RegistrationEnquiryRes:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+          minLength: 3
+          maxLength: 255
+        jobTitle:
+          type:
+            - string
+            - "null"
+          minLength: 3
+          maxLength: 255
+        institution:
+          type:
+            - string
+            - "null"
+          minLength: 3
+          maxLength: 255
+        country:
+          type:
+            - string
+            - "null"
+          minLength: 2
+          maxLength: 100
+        email:
+          type: string
+          maxLength: 255
+          format: email
+        phone:
+          type: string
+          minLength: 3
+          maxLength: 30
+        passType:
+          $ref: "#/components/schemas/PassType"
+        preferredWorkshop:
+          $ref: "#/components/schemas/PreferredWorkshop"
+        agreedToContact:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - jobTitle
+        - institution
+        - country
+        - email
+        - phone
+        - passType
+        - preferredWorkshop
+        - agreedToContact
+        - createdAt
+        - updatedAt
+    PassType:
+      type: string
+      enum:
+        - EARLY_BIRD
+        - STANDARD_PASS
+        - SCHOOL_DELEGATION
+        - PUBLIC_SCHOOL_EDUCATOR
+        - ONE_DAY_PASS
+        - INTERNATIONAL_DELEGATE
+        - LATE_REGISTRATION
+      description: PassType enum
+    PreferredWorkshop:
+      type:
+        - string
+        - "null"
+      enum:
+        - AI_DIGITAL_READINESS
+        - AI_POLICY_ETHICS_GOVERNANCE
+        - SCHOOL_IMPROVEMENT_ROADMAP
+        - AI_ACTION_PLAN
+        - null
+      description: PreferredWorkshop enum
     ListSponsorEnquiriesRes:
       type: array
       items:
@@ -494,6 +582,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ExhibitorEnquiryRes"
+  /api/registration-enquiries:
+    get:
+      operationId: listRegistrationEnquiries
+      summary: List all registration enquiries
+      description: Get all registration enquiries with pagination and optional search.
+      tags:
+        - Registration Enquiries
+      responses:
+        "200":
+          description: Registration enquiries fetched successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListRegistrationEnquiriesRes"
+    post:
+      operationId: createRegistrationEnquiry
+      summary: Submit a registration enquiry
+      description: Create a new registration enquiry.
+      tags:
+        - Registration Enquiries
+      responses:
+        "201":
+          description: Registration enquiry submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationEnquiryRes"
   /api/health:
     get:
       operationId: getHealth
