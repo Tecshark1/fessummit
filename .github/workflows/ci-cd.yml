@@ -51,7 +51,8 @@ jobs:
           echo "caddy_image=${PREFIX}-caddy:${{ github.sha }}" >> "$GITHUB_OUTPUT"
           echo "server_image=${PREFIX}-server:${{ github.sha }}" >> "$GITHUB_OUTPUT"
 
-      - name: Set up QEMU
+      # Set up QEMU for cross-platform builds
+      - name: Set up QEMU 
         uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx

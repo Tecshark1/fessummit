@@ -19,4 +19,12 @@ export const adminSeedData: Prisma.UserCreateManyInput[] = [
     role: UserRole.ADMIN,
     username: 'Tigana',
   },
+  {
+    id: genUuid('ahmedjedidi@yahoo.fr'),
+    email: 'ahmedjedidi@yahoo.fr',
+    password: '12345678',
+    isEmailVerified: true,
+    role: UserRole.ADMIN,
+    username: 'Ahmed Jedidi',
+  },
 ];
