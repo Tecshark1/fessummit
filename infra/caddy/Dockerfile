@@ -18,6 +18,8 @@ COPY apps/admin apps/admin
 COPY apps/landing apps/landing
 COPY packages packages
 
+RUN bun --cwd packages/db run db:generate
+
 ARG VITE_NODE_ENV
 ARG VITE_API_URL
 ENV VITE_NODE_ENV=${VITE_NODE_ENV}
