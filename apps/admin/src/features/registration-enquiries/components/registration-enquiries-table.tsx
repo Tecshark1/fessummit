@@ -116,7 +116,7 @@ export const RegistrationEnquiriesTable = () => {
                 <TableRow key={rowIdx}>
                   {columns.map((_, colIdx) => (
                     <TableCell key={colIdx}>
-                      <Skeleton className='h-4 w-full max-w-[160px]' />
+                      <Skeleton className='h-4 w-full max-w-40' />
                     </TableCell>
                   ))}
                 </TableRow>
@@ -171,7 +171,7 @@ export const RegistrationEnquiriesTable = () => {
                 setPage(1);
               }}
             >
-              <SelectTrigger className='h-8 w-[72px]'>
+              <SelectTrigger className='h-8 w-18'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

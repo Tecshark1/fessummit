@@ -42,7 +42,7 @@ export const getRegistrationEnquiriesColumns = ({
     header: t('columns.institution'),
     cell: ({ row }) =>
       row.original.institution ? (
-        <span className='block max-w-[160px] truncate' title={row.original.institution}>
+        <span className='block max-w-40 truncate' title={row.original.institution}>
           {row.original.institution}
         </span>
       ) : (
