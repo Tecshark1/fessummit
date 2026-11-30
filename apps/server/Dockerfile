@@ -17,7 +17,7 @@ COPY apps/server apps/server
 COPY packages packages
 
 ENV NODE_ENV=production
-RUN bun --cwd packages/db run db:generate
+RUN bun --cwd packages/db db:generate
 RUN bun --filter server build
 
 FROM oven/bun:1-slim AS runner
