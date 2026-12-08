@@ -12,7 +12,7 @@ export const ar: Translation = {
     audience: 'الجمهور',
     partners: 'الشركاء',
     contact: 'اتصل بنا',
-    sponsorship: 'الرعاية',
+    sponsorship: 'الشركاء',
     exhibition: 'المعرض',
     register: 'التسجيل',
   },
