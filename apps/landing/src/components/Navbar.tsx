@@ -198,7 +198,6 @@ export default function Navbar({ t, lang, setLang }: Props) {
     ['/speakers', t.nav.speakers],
     ['/workshops', t.nav.workshops],
     ['/audience', t.nav.audience],
-    ['/partners', t.nav.partners],
     ['/sponsorship', t.nav.sponsorship],
     ['/exhibition', t.nav.exhibition],
     ['/contact', t.nav.contact],

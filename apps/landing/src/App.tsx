@@ -12,7 +12,7 @@ import Program from './pages/Program';
 import Speakers from './pages/Speakers';
 import Workshops from './pages/Workshops';
 import Audience from './pages/Audience';
-import Partners from './pages/Partners';
+// import Partners from './pages/Partners';
 import Register from './pages/Register';
 import Sponsorship from './pages/Sponsorship';
 import Exhibition from './pages/Exhibition';
@@ -57,7 +57,7 @@ function AppShell() {
               <Route path='/speakers' element={<Speakers t={t} />} />
               <Route path='/workshops' element={<Workshops t={t} />} />
               <Route path='/audience' element={<Audience t={t} />} />
-              <Route path='/partners' element={<Partners t={t} />} />
+              {/* <Route path='/partners' element={<Partners t={t} />} /> */}
               <Route path='/register' element={<Register t={t} />} />
               <Route path='/sponsorship' element={<Sponsorship t={t} />} />
               <Route path='/exhibition' element={<Exhibition t={t} />} />

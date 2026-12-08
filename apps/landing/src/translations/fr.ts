@@ -12,7 +12,7 @@ export const fr: Translation = {
     audience: 'Public',
     partners: 'Partenaires',
     contact: 'Contact',
-    sponsorship: 'Partenariat',
+    sponsorship: 'Partenaires',
     exhibition: 'Exposition',
     register: "S'inscrire",
   },

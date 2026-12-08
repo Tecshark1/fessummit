@@ -55,10 +55,10 @@
       "icon": {
         "color": "terminal.ansiGreen",
         "id": "run" // or 'run-all', 'debug-start', 'terminal', 'layers'
-      },
-      "runOptions": {
-        "runOn": "folderOpen"
       }
+      // "runOptions": {
+      //   "runOn": "folderOpen"
+      // }
     }
   ]
 }
