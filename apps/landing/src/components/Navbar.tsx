@@ -212,7 +212,7 @@ export default function Navbar({ t, lang, setLang }: Props) {
       <div className='mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6'>
         <Link to='/' onClick={() => setOpen(false)} className='group flex items-center gap-3'>
           <img
-            src='/image/logo2.png'
+            src='/image/logo_compressed.png'
             alt='Future Schools Excellence Summit'
             className={`h-12 w-auto object-contain transition-all duration-300 sm:h-14 ${
               isLightHeader ? 'opacity-100' : 'brightness-0 invert'
