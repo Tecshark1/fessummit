@@ -1011,7 +1011,7 @@ export const fr: Translation = {
     text: "Pour les invitations d'intervenants, partenariats, exposition, inscription et demandes d'information.",
     location: 'Sousse, Tunisie',
     email: 'info@future-schools.com',
-    phone: '+216 XX XXX XXX',
+    phone: '+216 53 271 736',
     locationSection: {
       eyebrow: 'SOUSSE',
       title: 'Un lieu stratégique pour rencontrer l’avenir de l’éducation',

@@ -969,7 +969,7 @@ export const en = {
     text: 'For speaker invitations, partnerships, exhibition, registration and event enquiries.',
     location: 'Sousse, Tunisia',
     email: 'info@future-schools.com',
-    phone: '+216 XX XXX XXX',
+    phone: '+216 53 271 736',
     locationSection: {
       eyebrow: 'SOUSSE',
       title: 'A strategic place to meet the future of education',

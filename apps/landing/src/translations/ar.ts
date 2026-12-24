@@ -997,7 +997,7 @@ export const ar: Translation = {
     text: 'للاستفسار حول المتحدثين والشراكات والمعرض والتسجيل والفعالية.',
     location: 'سوسة، تونس',
     email: 'info@future-schools.com',
-    phone: '+216 XX XXX XXX',
+    phone: '+216 53 271 736',
     locationSection: {
       eyebrow: 'سوسة',
       title: 'وجهة استراتيجية للقاء مستقبل التعليم',
